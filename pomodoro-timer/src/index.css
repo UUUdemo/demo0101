@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-slate-950 text-slate-100 antialiased min-h-screen selection:bg-indigo-500/20;
+  }
+}
+
+@layer utilities {
+  /* Professional + High Transparency — 極致通透毛玻璃面板 */
+  .glass-panel {
+    @apply bg-white/[0.03] backdrop-blur-3xl border border-white/[0.06] shadow-[0_8px_32px_rgba(0,0,0,0.3)];
+  }
+
+  /* Professional 毛玻璃按鈕 — 低調精準的互動回饋 */
+  .glass-button {
+    @apply bg-white/[0.04] hover:bg-white/[0.08] backdrop-blur-2xl border border-white/[0.08] transition-all duration-200 active:scale-95;
+  }
+}
+
+/* 主按鈕脈動光暈效果 — 柔和的靛藍漸變呼吸燈 */
+@keyframes glow-pulse {
+  0% { box-shadow: 0 0 20px -5px rgba(99, 102, 241, 0.2); }
+  50% { box-shadow: 0 0 35px 0px rgba(99, 102, 241, 0.35); }
+  100% { box-shadow: 0 0 20px -5px rgba(99, 102, 241, 0.2); }
+}
+
+.animate-glow {
+  animation: glow-pulse 3s infinite;
+}
+
+/* 進度環描邊的平滑過渡 */
+.progress-ring-circle {
+  transition: stroke-dashoffset 1s linear;
+}
